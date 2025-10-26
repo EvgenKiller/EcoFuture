@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EcoFuture Systems — Приземлення Енергії</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #0f1724;
+            --muted: #64748b;
+            --green: #16a34a;
+            --accent1: #60a5fa;
+            --card: #f8fafc;
+            --glass: rgba(255,255,255,0.6);
+            --radius: 16px;
+            --container: 1200px;
+            --shadow: 0 6px 20px rgba(15,23,36,0.06);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        html, body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg,#fbfdfc 0%,#ffffff 40%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.45;
+        }
+
+        .wrap {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 8px 0 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: linear-gradient(135deg,var(--green),var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(96,165,250,0.12);
+            font-family: Georgia, serif;
+        }
+
+        nav a {
+            margin-left: 18px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+            nav a:hover {
+                color: var(--text)
+            }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 480px;
+            gap: 36px;
+            align-items: start;
+            padding: 18px 0 48px;
+        }
+
+        @media (max-width:980px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-bottom: 32px
+            }
+        }
+
+        h1 {
+            font-size: 44px;
+            line-height: 1.02;
+            margin: 0;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        @media (max-width:520px) {
+            h1 {
+                font-size: 32px
+            }
+        }
+
+        p.lead {
+            margin-top: 18px;
+            color: var(--muted);
+            max-width: 640px;
+            font-size: 16px;
+        }
+
+        .ctas {
+            margin-top: 22px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--green);
+            color: white;
+            border-radius: 999px;
+            padding: 12px 18px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(22,163,74,0.12);
+        }
+
+            .btn.secondary {
+                background: transparent;
+                color: var(--muted);
+                border-radius: 8px;
+                padding: 10px 14px;
+                font-weight: 600
+            }
+
+        .features {
+            display: flex;
+            gap: 14px;
+            margin-top: 20px
+        }
+
+        .feature {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: #fff;
+            border-radius: 12px;
+            padding: 10px 12px;
+            box-shadow: var(--shadow);
+            min-width: 140px;
+        }
+
+            .feature .ico {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                background: #f1f5f9;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px
+            }
+
+        /* Right column - illustration */
+        .visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .illustration {
+            width: 100%;
+            background: linear-gradient(180deg,#ffffff,#fbfdff);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Monitor card */
+        .monitor {
+            width: 100%;
+            max-width: 360px;
+            background: linear-gradient(180deg,#ffffff,#f8fbff);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(8,10,34,0.06);
+            border: 1px solid rgba(8,10,34,0.03);
+        }
+
+            .monitor .top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center
+            }
+
+            .monitor .kW {
+                font-size: 28px;
+                font-weight: 700
+            }
+
+        .chart {
+            margin-top: 12px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid rgba(8,10,34,0.03)
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px
+        }
+
+        .stat {
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            flex: 1;
+            border: 1px solid rgba(8,10,34,0.03);
+            text-align: left
+        }
+
+        /* Sections */
+        .sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: 36px
+        }
+
+        @media (max-width:980px) {
+            .sections {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg,#ffffff,#fbfdff);
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(8,10,34,0.03)
+        }
+
+        footer {
+            margin-top: 44px;
+            padding: 18px 0;
+            color: var(--muted);
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        /* small helpers */
+        .muted {
+            color: var(--muted)
+        }
+
+        .title {
+            font-weight: 700;
+            margin: 0 0 8px 0
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 15px;
+            margin: 0
+        }
+
+        /* responsive padding */
+        @media (max-width:520px) {
+            .wrap {
+                padding: 18px
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 14px
+            }
+
+            .features {
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <a class="brand" href="#">
+                <div class="logo">EF</div>
+                <div>
+                    <div style="font-weight:700">EcoFuture Systems</div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:2px">Приземлення Енергії</div>
+                </div>
+            </a>
+
+            <nav aria-label="Головне меню">
+                <a href="index.html" style="color:gray; text-decoration:none; margin:0 25px;">Головна</a>
+                <a href="shop.html" style="color:gray; text-decoration:none; margin:0 25px;">Магазин</a>
+                <a href="monitor.html" style="color:gray; text-decoration:none; margin:0 25px;">EcoMonitor Pro</a>
+                <a href="portal.html" style="color:gray; text-decoration:none; margin:0 25px;">Додатково</a>
+            </nav>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div>
+                <h1>Приземлення Енергії —<br>твій крок до незалежності</h1>
+                <p class="lead">EcoFuture Systems поєднує монтаж «під ключ» із інтелектуальним моніторингом та інтернет-магазином комплектуючих, щоб забезпечити енергетичну незалежність для приватних і корпоративних клієнтів.</p>
+
+                <div class="ctas">
+                    <a class="btn" href="#audit" onclick="document.getElementById('audit').scrollIntoView({behavior:'smooth'})">Отримати безкоштовний енергоаудит</a>
+                    <a class="btn secondary" href="shop.html">Переглянути обладнання</a>
+                </div>
+
+                <div class="features" aria-hidden="true">
+                    <div class="feature"><div class="ico">☀️</div><div><div style="font-weight:700">Сонячні панелі</div><div class="muted" style="font-size:13px">Підбір і монтаж</div></div></div>
+                    <div class="feature"><div class="ico">🌬️</div><div><div style="font-weight:700">Вітрові турбіни</div><div class="muted" style="font-size:13px">Місцеві рішення</div></div></div>
+                    <div class="feature"><div class="ico">📶</div><div><div style="font-weight:700">EcoMonitor Pro</div><div class="muted" style="font-size:13px">Моніторинг в реальному часі</div></div></div>
+                </div>
+            </div>
+
+            <div class="visual">
+                <div class="illustration" role="img" aria-label="Ілюстрація сонячної панелі, вітру та будинку">
+                    <!-- simple illustrative SVG -->
+                    <svg width="100%" height="220" viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#A7F3D0" /><stop offset="1" stop-color="#60A5FA" /></linearGradient>
+                        </defs>
+
+                        <!-- solar panel -->
+                        <g transform="translate(20,120)">
+                            <rect x="0" y="0" width="160" height="72" rx="10" fill="#EAF6FF" />
+                            <g transform="translate(12,8)" fill="#BEE7FF">
+                                <rect x="0" y="0" width="136" height="56" rx="8"></rect>
+                                <g fill="#9AC6FF" opacity="0.9">
+                                    <!-- grid lines -->
+                                    <g transform="translate(6,6)">
+                                        <rect x="0" y="0" width="116" height="44" rx="6" fill="#CFE8FF"></rect>
+                                        <!-- thin grid -->
+                                        <g fill="#9AC6FF" opacity="0.45">
+                                            <!-- vertical lines -->
+                                            <rect x="10" y="6" width="4" height="32"></rect>
+                                            <rect x="36" y="6" width="4" height="32"></rect>
+                                            <rect x="62" y="6" width="4" height="32"></rect>
+                                            <rect x="88" y="6" width="4" height="32"></rect>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+
+                        <!-- dotted flow -->
+                        <path d="M190 156 C240 120 320 120 360 148" stroke="#CFF8E8" stroke-width="4" fill="none" stroke-dasharray="8 8" />
+
+                        <!-- house -->
+                        <g transform="translate(360,120)">
+                            <rect x="0" y="16" width="120" height="64" rx="8" fill="#F8FAFF" stroke="#DBEAFE"></rect>
+                            <polygon points="0,16 60,-16 120,16" fill="#C7E7FF" />
+                        </g>
+
+                        <!-- wind turbine -->
+                        <g transform="translate(300,36)">
+                            <rect x="-2" y="0" width="8" height="88" rx="2" fill="#EEF2FF" />
+                            <g transform="translate(2,8)">
+                                <g fill="#F1F5FF">
+                                    <path d="M0,0 L40,-10 A60,40 0 0,1 20,20 Z" transform="rotate(0)" />
+                                    <path d="M0,0 L40,-10 A60,40 0 0,1 20,20 Z" transform="rotate(120)" />
+                                    <path d="M0,0 L40,-10 A60,40 0 0,1 20,20 Z" transform="rotate(240)" />
+                                </g>
+                                <circle cx="0" cy="0" r="4" fill="#DBEAFE" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="monitor card" id="monitor" aria-label="Демо: Energy Monitor Pro">
+                    <div class="top">
+                        <div>
+                            <div style="font-weight:700">Energy Monitor Pro</div>
+                            <div class="muted" style="font-size:12px">Поточний статус · 10:15</div>
+                        </div>
+                        <div class="kW">5.3<span style="font-weight:600;font-size:12px;color:var(--muted)"> kW</span></div>
+                    </div>
+
+                    <div class="chart" role="img" aria-label="Графік виробництва енергії">
+                        <!-- simple area chart as SVG -->
+                        <svg viewBox="0 0 200 80" preserveAspectRatio="none" width="100%" height="72" aria-hidden="true">
+                            <linearGradient id="a" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0" stop-color="#34D399" stop-opacity="0.9" />
+                                <stop offset="1" stop-color="#34D399" stop-opacity="0.08" />
+                            </linearGradient>
+                            <path d="M0,60 L20,54 L40,50 L60,46 L80,48 L100,40 L120,36 L140,30 L160,28 L180,20 L200,12 L200,80 L0,80 Z" fill="url(#a)" stroke="#34D399" stroke-width="2" />
+                        </svg>
+
+                        <div class="stats" style="margin-top:10px">
+                            <div class="stat">
+                                <div style="font-size:12px;color:var(--muted)">Today's Production</div>
+                                <div style="font-weight:700;margin-top:6px">23.5 kWh</div>
+                            </div>
+                            <div class="stat">
+                                <div style="font-size:12px;color:var(--muted)">Last Week</div>
+                                <div style="font-weight:700;margin-top:6px">162.3 kWh</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sections -->
+        <section class="sections">
+            <div>
+                <div class="card">
+                    <h3 class="title">Як працює енергія</h3>
+                    <p class="sub">Технології сонячної та вітрової енергії збирають чисту відновлювану енергію, яка через інвертори та акумулятори забезпечує ваш будинок або бізнес. Ми робимо повний цикл: проєктування, монтаж, підключення та моніторинг.</p>
+
+                    <h4 style="margin-top:16px;margin-bottom:8px;font-weight:700">Місія</h4>
+                    <p class="muted" style="margin:0 0 12px">Створення енергетичної незалежності для приватних та корпоративних клієнтів.</p>
+
+                    <h4 style="margin-top:12px;margin-bottom:8px;font-weight:700">Цифрова роль — «Приземлення Енергії»</h4>
+                    <p class="muted" style="margin:0">Ефективні цифрові точки входу (landing page, онлайн-магазин, SaaS-додаток для моніторингу) залучають та утримують клієнтів.</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="card" id="shop">
+                    <h3 class="title">Інтернет-магазин</h3>
+                    <p class="sub">Прямі продажі інверторів, акумуляторів та комплектуючих. Можливість оформити монтаж під ключ прямо під час покупки.</p>
+
+                    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+                        <div style="flex:1;min-width:110px;background:#fff;padding:10px;border-radius:10px;border:1px solid rgba(8,10,34,0.03);text-align:center">Інвертор</div>
+                        <div style="flex:1;min-width:110px;background:#fff;padding:10px;border-radius:10px;border:1px solid rgba(8,10,34,0.03);text-align:center">Акумулятор</div>
+                        <div style="flex:1;min-width:110px;background:#fff;padding:10px;border-radius:10px;border:1px solid rgba(8,10,34,0.03);text-align:center">Панелі</div>
+                    </div>
+
+                    <div id="audit" style="margin-top:16px">
+                        <a class="btn" href="audit.html" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Замовити енергоаудит</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- footer/contact -->
+        <footer>
+            <div>© <span id="year"></span> EcoFuture Systems — Приземлення Енергії</div>
+            <div id="contact">Контакти: <a href="mailto:info@ecofuture.example">ecofuture@gmail.com</a> · +380 44 777 1337</div>
+        </footer>
+    </div>
+
+    <script>
+        // підставляємо рік
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // невелика інтерактивність: при натисканні на kW — анімація (демо)
+        const kW = document.querySelector('.kW');
+        if (kW) {
+            kW.style.cursor = 'pointer';
+            kW.addEventListener('click', () => {
+                kW.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 420 });
+                // демонстраційна зміна значення
+                const num = (5 + Math.random() * 2).toFixed(1);
+                kW.innerHTML = num + '<span style="font-weight:600;font-size:12px;color:var(--muted)"> kW</span>';
+            });
+        }
+    </script>
+</body>
+</html>
